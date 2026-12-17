@@ -1,0 +1,733 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P. Venkata Sai Shyam — SOC Analyst & Threat Detection Portfolio</title>
+  <meta name="description" content="SOC Analyst portfolio of P. Venkata Sai Shyam. Threat detection, Splunk SPL, Sysmon, Sigma rules, and PhishTrace automated phishing triage." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            ivory: '#F4F1EA',
+            cream: '#EBE7DD',
+            ink: '#111110',
+            muted: '#5C5952',
+            signal: '#FF3B00',
+            carbon: '#1A1A18'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes marqueeLoop {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeLoop 26s linear infinite;
+    }
+    @keyframes laserSweep {
+      0% { top: 0%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+    .forensic-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #FF3B00;
+      box-shadow: 0 0 18px 4px rgba(255, 59, 0, 0.75);
+      animation: laserSweep 1.35s ease-in-out forwards;
+      z-index: 20;
+      pointer-events: none;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.4s ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-ink font-sans antialiased selection:bg-signal selection:text-ivory">
+  <!--
+    ===================================================================
+    CTF EASTER EGG: FLAG{shyam_triage_ready_2026}
+    Found it? Mention this flag when you message me on LinkedIn or email
+    saishyampasupulate@gmail.com — I appreciate attention to detail!
+    ===================================================================
+  -->
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================
+       TOP EDITORIAL BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-ink/15">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-10 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <span class="w-8 h-8 rounded-full bg-signal flex items-center justify-center font-mono text-[11px] font-bold text-ivory group-hover:rotate-90 transition-transform duration-300">
+          SS
+        </span>
+        <span class="font-bold text-sm tracking-tight text-ink hidden sm:inline">P. VENKATA SAI SHYAM</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 font-mono text-xs uppercase tracking-wider text-ink">
+        <a href="#work" class="hover:text-signal transition">01 Case Files</a>
+        <a href="#phishtrace" class="hover:text-signal transition">02 PhishTrace</a>
+        <a href="#detections" class="hover:text-signal transition">03 ATT&amp;CK</a>
+        <a href="#methodology" class="hover:text-signal transition">04 Playbook</a>
+        <a href="#about" class="hover:text-signal transition">05 Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <span id="live-ist-clock" class="hidden lg:inline font-mono text-[11px] text-muted">HYD, IN</span>
+        <button onclick="openResumeModal()" class="px-4 py-2 rounded-full bg-signal text-ivory hover:bg-ink font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors duration-300 shrink-0">
+          ATS Resume
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         HERO: 30-SECOND RECRUITER PROOF
+         ========================================================= -->
+    <section class="max-w-[1380px] mx-auto px-5 sm:px-10 pt-12 sm:pt-20 pb-16">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-5 font-mono text-xs uppercase tracking-widest text-muted">
+        <div class="flex items-center gap-2.5 text-ink">
+          <span class="w-2 h-2 rounded-full bg-signal animate-pulse"></span>
+          <span>SOC Analyst &bull; Threat Detection, Incident Response, SIEM Engineering</span>
+        </div>
+        <span>Hyderabad, IN &mdash; Immediate Joining (24&times;7 Shifts)</span>
+      </div>
+
+      <div class="pt-10 pb-8">
+        <h1 class="text-[11vw] sm:text-[8.5vw] lg:text-[98px] font-extrabold tracking-[-0.04em] leading-[0.92] text-ink uppercase">
+          <span class="block">P. VENKATA</span>
+          <span class="block text-signal">SAI SHYAM.</span>
+        </h1>
+        <p class="mt-6 text-base sm:text-lg text-ink/80 max-w-2xl leading-relaxed font-medium">
+          I built an end-to-end Splunk &amp; Sysmon detection lab mapped to MITRE ATT&amp;CK and engineered
+          <strong class="text-ink">PhishTrace</strong>—an automated Python triage pipeline that converts raw
+          <code class="text-signal font-mono text-sm">.eml</code> artifacts into explainable verdicts and Splunk SPL hunt queries.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 pb-8 font-mono text-[11px] uppercase tracking-wider">
+        <span class="px-3 py-1.5 rounded-full bg-ink text-ivory">Cisco: Intro to Cybersecurity</span>
+        <span class="px-3 py-1.5 rounded-full border border-ink/25 text-ink">B.Tech CSE (Cybersecurity) '26</span>
+        <span class="px-3 py-1.5 rounded-full border border-ink/25 text-ink">Splunk SPL &amp; Sigma</span>
+        <span class="px-3 py-1.5 rounded-full border border-signal/50 text-signal">PhishTrace Author</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pt-8 border-t border-ink/15 items-end">
+        <div class="md:col-span-7 flex flex-wrap items-center gap-3">
+          <a href="#work" class="px-6 py-3.5 rounded-full bg-signal text-ivory hover:bg-ink font-bold text-sm uppercase tracking-wider transition-all duration-300 inline-flex items-center gap-2">
+            <span>View Projects</span><span>&darr;</span>
+          </a>
+          <button onclick="openResumeModal()" class="px-6 py-3.5 rounded-full bg-ink text-ivory hover:bg-signal font-bold text-sm uppercase tracking-wider transition-all duration-300">
+            Download Resume
+          </button>
+          <a href="https://github.com/shyam22664" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-full border border-ink/25 hover:border-ink hover:bg-ink hover:text-ivory font-mono text-xs uppercase tracking-wider transition-all duration-300">
+            GitHub &nearr;
+          </a>
+          <a href="https://www.linkedin.com/in/sai-shyam-a89a9b255" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-full border border-ink/25 hover:border-ink hover:bg-ink hover:text-ivory font-mono text-xs uppercase tracking-wider transition-all duration-300">
+            LinkedIn &nearr;
+          </a>
+        </div>
+
+        <div class="md:col-span-5 flex flex-wrap md:justify-end gap-8 font-mono text-xs">
+          <div>
+            <div class="text-muted uppercase tracking-wider text-[10px]">Direct Contact</div>
+            <button onclick="copyText('saishyampasupulate@gmail.com', 'Email')" class="text-ink hover:text-signal font-semibold mt-0.5 transition">
+              saishyampasupulate@gmail.com
+            </button>
+          </div>
+          <div>
+            <div class="text-muted uppercase tracking-wider text-[10px]">Phone</div>
+            <span class="text-ink font-semibold mt-0.5 block">+91 96182 31959</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KINETIC MARQUEE BAND
+         ========================================================= -->
+    <div class="border-y border-ink bg-ink text-ivory py-3.5 overflow-hidden select-none">
+      <div class="animate-marquee font-mono text-xs uppercase tracking-[0.2em] flex items-center gap-12">
+        <span>SPLUNK ENTERPRISE (SPL)</span><span class="text-signal">&#10038;</span>
+        <span>SYSMON &amp; WINEVENTS</span><span class="text-signal">&#10038;</span>
+        <span>MITRE ATT&amp;CK</span><span class="text-signal">&#10038;</span>
+        <span>PHISHTRACE FORENSICS</span><span class="text-signal">&#10038;</span>
+        <span>SIGMA DETECTION RULES</span><span class="text-signal">&#10038;</span>
+        <span>WIRESHARK PCAP</span><span class="text-signal">&#10038;</span>
+        <span>PYTHON AUTOMATION</span><span class="text-signal">&#10038;</span>
+        <span>SPLUNK ENTERPRISE (SPL)</span><span class="text-signal">&#10038;</span>
+        <span>SYSMON &amp; WINEVENTS</span><span class="text-signal">&#10038;</span>
+        <span>MITRE ATT&amp;CK</span><span class="text-signal">&#10038;</span>
+        <span>PHISHTRACE FORENSICS</span><span class="text-signal">&#10038;</span>
+        <span>SIGMA DETECTION RULES</span><span class="text-signal">&#10038;</span>
+        <span>WIRESHARK PCAP</span><span class="text-signal">&#10038;</span>
+        <span>PYTHON AUTOMATION</span><span class="text-signal">&#10038;</span>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         01. CASE FILES
+         ========================================================= -->
+    <section id="work" class="max-w-[1380px] mx-auto px-5 sm:px-10 py-20 space-y-12">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-ink pb-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-signal">01 / Featured Case Files</span>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mt-1">Analyst Proof of Work</h2>
+        </div>
+        <span class="font-mono text-xs text-muted uppercase">Problem &bull; Approach &bull; Tools &bull; Findings &bull; Next</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <article class="rounded-2xl bg-cream border border-ink/15 p-7 sm:p-9 flex flex-col justify-between space-y-6 hover:border-signal transition-colors duration-300">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2 font-mono text-xs">
+              <span class="px-3 py-1 rounded-full bg-signal text-ivory font-semibold">CASE-01 &bull; AUTOMATION</span>
+              <a href="https://github.com/shyam22664/phishtrace-" target="_blank" rel="noopener noreferrer" class="text-ink hover:text-signal font-semibold transition">GitHub Repo &nearr;</a>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">PhishTrace — Automated Phishing Triage</h3>
+            <dl class="space-y-3 text-sm leading-relaxed border-t border-ink/10 pt-4">
+              <div><dt class="font-mono text-[10px] uppercase tracking-wider text-signal font-bold">Problem</dt><dd class="text-ink/85">Manual L1 phishing triage (headers, SPF/DKIM/DMARC, URLs, attachments) takes time and invites copy-paste errors.</dd></div>
+              <div><dt class="font-mono text-[10px] uppercase tracking-wider text-ink font-bold">Approach</dt><dd class="text-ink/85">Built a Python CLI pipeline that parses raw <code class="text-signal">.eml</code> files, validates auth alignment, performs static inspection on PDF/SVG/PE/ZIP artifacts, and generates Splunk SPL hunt queries.</dd></div>
+              <div><dt class="font-mono text-[10px] uppercase tracking-wider text-ink font-bold">Tools</dt><dd class="font-mono text-xs text-muted">Python &bull; RFC-5322 &bull; SPF/DKIM/DMARC &bull; Static Analysis &bull; Splunk SPL</dd></div>
+              <div><dt class="font-mono text-[10px] uppercase tracking-wider text-ink font-bold">Findings</dt><dd class="text-ink/85">Automated end-to-end triage while surfacing spoofed Reply-To mismatches and hidden SVG script redirectors.</dd></div>
+              <div><dt class="font-mono text-[10px] uppercase tracking-wider text-muted font-bold">What I’d Improve</dt><dd class="text-muted">Integrate live VirusTotal/AbuseIPDB API enrichment with caching and automatic TheHive ticket creation.</dd></div>
+            </dl>
+          </div>
+          <a href="#phishtrace" class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase text-signal hover:text-ink transition">
+            <span>Run Live Browser Demo</span><span>&darr;</span>
+          </a>
+        </article>
+
+        <article class="rounded-2xl bg-cream border border-ink/15 p-7 sm:p-9 flex flex-col justify-between space-y-6 hover:border-signal transition-colors duration-300">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2 font-mono text-xs">
+              <span class="px-3 py-1 rounded-full bg-ink text-ivory font-semibold">CASE-02 &bull; HOME SOC LAB</span>
+              <a href="https://github.com/shyam22664" target="_blank" rel="noopener noreferrer" class="text-ink hover:text-signal font-semibold transition">GitHub Repo &nearr;</a>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">Attack-to-Detection Lab (Splunk)</h3>
+            <dl class="space-y-3 text-sm leading-relaxed border-t border-ink/10 pt-4">
+              <div><dt class="font-mono text-[10px] uppercase tracking-wider text-signal font-bold">Problem</dt><dd class="text-ink/85">Default Windows logs miss granular process-tree and registry tampering signals needed to investigate living-off-the-land attacks.</dd></div>
+              <div><dt class="font-mono text-[10px] uppercase tracking-wider text-ink font-bold">Approach</dt><dd class="text-ink/85">Deployed Windows/Linux endpoints forwarding Sysmon and Security logs into Splunk Enterprise, simulated attacks, and authored custom SPL &amp; Sigma detection rules mapped to MITRE ATT&amp;CK.</dd></div>
+              <div><dt class="font-mono text-[10px] uppercase tracking-wider text-ink font-bold">Tools</dt><dd class="font-mono text-xs text-muted">Splunk Enterprise (SPL) &bull; Sysmon &bull; WinEvents &bull; Sigma &bull; Wireshark</dd></div>
+              <div><dt class="font-mono text-[10px] uppercase tracking-wider text-ink font-bold">Findings</dt><dd class="text-ink/85">Reconstructed full ProcessGuid timelines for encoded PowerShell (T1059.001), AD brute-force spikes (T1110), and Registry Run persistence (T1547.001) while tuning out SCCM admin noise.</dd></div>
+              <div><dt class="font-mono text-[10px] uppercase tracking-wider text-muted font-bold">What I’d Improve</dt><dd class="text-muted">Automate attack replay via Atomic Red Team in CI and ship Zeek network metadata alongside endpoint telemetry.</dd></div>
+            </dl>
+          </div>
+          <a href="#detections" class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase text-ink hover:text-signal transition">
+            <span>Inspect SPL &amp; Sigma Rules</span><span>&darr;</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02. PHISHTRACE LIVE WORKBENCH
+         ========================================================= -->
+    <section id="phishtrace" class="bg-ink text-ivory py-20">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-10 space-y-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-ivory/15 pb-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-signal">02 / Live Artifact Dossier</span>
+            <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mt-1">PhishTrace Workbench</h2>
+            <p class="text-sm text-ivory/65 mt-2">Select an <code class="text-signal">.eml</code> artifact and click <strong class="text-ivory">Launch PhishTrace Analysis</strong> to trigger the animated 4-stage scan.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="selectSample('spoof')" id="sample-btn-spoof" class="sample-pill px-4 py-2 rounded-full bg-signal text-ivory font-mono text-xs transition">01_CEO_Spoof.eml</button>
+            <button onclick="selectSample('credential')" id="sample-btn-credential" class="sample-pill px-4 py-2 rounded-full border border-ivory/25 text-ivory/80 hover:border-ivory font-mono text-xs transition">02_M365_Lure.eml</button>
+            <button onclick="selectSample('benign')" id="sample-btn-benign" class="sample-pill px-4 py-2 rounded-full border border-ivory/25 text-ivory/80 hover:border-ivory font-mono text-xs transition">03_GitHub_Alert.eml</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div id="eml-input-container" class="lg:col-span-6 relative flex flex-col justify-between rounded-2xl bg-carbon border border-ivory/15 p-6 space-y-5 overflow-hidden">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span id="active-eml-filename" class="text-ivory">01_CEO_Spoof.eml</span>
+              <span class="text-ivory/45 uppercase tracking-wider">Raw Input</span>
+            </div>
+            <textarea id="eml-input-area" rows="9" class="w-full flex-1 rounded-xl bg-black/50 border border-ivory/10 p-4 font-mono text-xs text-ivory focus:outline-none focus:border-signal leading-relaxed resize-none"></textarea>
+            <button id="launch-phishtrace-btn" onclick="runPhishTraceAnimated()" class="w-full py-4 rounded-full bg-signal hover:bg-ivory hover:text-ink text-ivory font-bold text-sm uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2">
+              <span id="launch-btn-label">Launch PhishTrace Analysis</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col justify-between rounded-2xl bg-carbon border border-ivory/15 p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-ivory/10 pb-3 font-mono text-xs">
+              <span class="text-signal uppercase tracking-wider">Output Console</span>
+              <button id="copy-spl-btn" onclick="copySplunkOutput()" class="hidden text-ivory/75 hover:text-signal transition">[ Copy SPL ]</button>
+            </div>
+
+            <div id="output-standby" class="flex-1 flex flex-col items-center justify-center text-center p-8 space-y-3">
+              <div class="w-12 h-12 rounded-full border border-signal/50 flex items-center justify-center text-signal font-mono text-xs font-bold">IDLE</div>
+              <div class="font-bold text-lg text-ivory">Awaiting Execution</div>
+              <p class="text-xs text-ivory/55 max-w-xs leading-relaxed">Output stays concealed until you trigger <span class="text-signal font-semibold">Launch PhishTrace Analysis</span>.</p>
+            </div>
+
+            <div id="output-scanning" class="hidden flex-1 flex flex-col justify-center p-4 space-y-5 font-mono text-xs">
+              <div class="space-y-2">
+                <div class="flex justify-between">
+                  <span class="text-signal">EXECUTING STATIC TRIAGE...</span>
+                  <span id="scan-percent">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-ivory/10 overflow-hidden">
+                  <div id="scan-progress-fill" class="h-full bg-signal transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="space-y-2.5 text-ivory/50">
+                <div id="step-1" class="flex items-center gap-2.5"><span class="step-dot w-1.5 h-1.5 rounded-full bg-ivory/30"></span><span>[1/4] Parsing RFC-5322 headers &amp; hops...</span></div>
+                <div id="step-2" class="flex items-center gap-2.5"><span class="step-dot w-1.5 h-1.5 rounded-full bg-ivory/30"></span><span>[2/4] Verifying SPF, DKIM &amp; DMARC...</span></div>
+                <div id="step-3" class="flex items-center gap-2.5"><span class="step-dot w-1.5 h-1.5 rounded-full bg-ivory/30"></span><span>[3/4] Static attachment &amp; URL scan...</span></div>
+                <div id="step-4" class="flex items-center gap-2.5"><span class="step-dot w-1.5 h-1.5 rounded-full bg-ivory/30"></span><span>[4/4] Compiling Splunk SPL query...</span></div>
+              </div>
+            </div>
+
+            <div id="output-results" class="hidden flex-1 flex flex-col justify-between space-y-4 font-mono text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03. MITRE ATT&CK COVERAGE & SPL
+         ========================================================= -->
+    <section id="detections" class="max-w-[1380px] mx-auto px-5 sm:px-10 py-20 space-y-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-ink pb-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-signal">03 / Rule Engineering</span>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mt-1">MITRE ATT&amp;CK Coverage &amp; SPL</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-4 flex flex-col gap-3">
+          <button onclick="selectRule('powershell')" data-rule="powershell" class="rule-tab text-left p-6 rounded-2xl bg-ink text-ivory transition">
+            <div class="font-mono text-[11px] text-signal">T1059.001 &bull; EXECUTION</div>
+            <div class="font-bold text-lg mt-1">Encoded PowerShell Cradle</div>
+            <div class="text-xs text-ivory/60 mt-1">Sysmon Event ID 1</div>
+          </button>
+          <button onclick="selectRule('bruteforce')" data-rule="bruteforce" class="rule-tab text-left p-6 rounded-2xl bg-cream hover:bg-ink/5 text-ink border border-ink/15 transition">
+            <div class="font-mono text-[11px] text-muted">T1110 &bull; CREDENTIAL ACCESS</div>
+            <div class="font-bold text-lg mt-1">AD Brute-Force Spike</div>
+            <div class="text-xs text-muted mt-1">Windows Security Event ID 4625</div>
+          </button>
+          <button onclick="selectRule('persistence')" data-rule="persistence" class="rule-tab text-left p-6 rounded-2xl bg-cream hover:bg-ink/5 text-ink border border-ink/15 transition">
+            <div class="font-mono text-[11px] text-muted">T1547.001 &bull; PERSISTENCE</div>
+            <div class="font-bold text-lg mt-1">Registry Run Key Modification</div>
+            <div class="text-xs text-muted mt-1">Sysmon Event ID 13</div>
+          </button>
+        </div>
+
+        <div class="lg:col-span-8 rounded-2xl bg-cream border border-ink/15 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-4">
+            <div>
+              <h3 id="rule-title" class="text-2xl font-bold text-ink">Encoded PowerShell Execution</h3>
+              <p id="rule-tuning" class="text-xs text-muted mt-1">Tuning: Whitelisted signed SCCM/Intune parent images to eliminate admin false positives.</p>
+            </div>
+            <button onclick="copyActiveRule()" class="px-4 py-2 rounded-full bg-ink hover:bg-signal text-ivory font-mono text-xs transition">Copy Rule</button>
+          </div>
+
+          <div class="space-y-4 font-mono text-xs">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-signal mb-1.5">Splunk Enterprise Query (SPL)</div>
+              <pre id="rule-spl" class="p-4 rounded-xl bg-ink text-ivory overflow-x-auto whitespace-pre-wrap leading-relaxed"></pre>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-muted mb-1.5">Sigma Detection Rule</div>
+              <pre id="rule-sigma" class="p-4 rounded-xl bg-ivory border border-ink/15 text-ink overflow-x-auto whitespace-pre-wrap leading-relaxed"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04. TRIAGE PLAYBOOK
+         ========================================================= -->
+    <section id="methodology" class="max-w-[1380px] mx-auto px-5 sm:px-10 pb-20 space-y-8">
+      <div class="border-b border-ink pb-4">
+        <span class="font-mono text-xs uppercase tracking-widest text-signal">04 / Analyst Methodology</span>
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mt-1">How I Triage an Alert</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="rounded-2xl bg-cream border border-ink/15 p-5 space-y-2">
+          <div class="font-mono text-xs text-signal font-bold">STEP 01</div>
+          <h3 class="font-bold text-base">Validate Signal</h3>
+          <p class="text-xs text-muted leading-relaxed">Verify alert metadata, host, user, and timestamp in Splunk to rule out duplicates or scanner noise.</p>
+        </div>
+        <div class="rounded-2xl bg-cream border border-ink/15 p-5 space-y-2">
+          <div class="font-mono text-xs text-signal font-bold">STEP 02</div>
+          <h3 class="font-bold text-base">Enrich IOCs</h3>
+          <p class="text-xs text-muted leading-relaxed">Check hashes, IPs, domains, and SPF/DKIM/DMARC alignment using PhishTrace &amp; threat intel.</p>
+        </div>
+        <div class="rounded-2xl bg-cream border border-ink/15 p-5 space-y-2">
+          <div class="font-mono text-xs text-signal font-bold">STEP 03</div>
+          <h3 class="font-bold text-base">Trace Scope</h3>
+          <p class="text-xs text-muted leading-relaxed">Pivot on <code class="text-ink">ProcessGuid</code>, parent images, and network connections to map blast radius.</p>
+        </div>
+        <div class="rounded-2xl bg-cream border border-ink/15 p-5 space-y-2">
+          <div class="font-mono text-xs text-signal font-bold">STEP 04</div>
+          <h3 class="font-bold text-base">Decide &amp; Contain</h3>
+          <p class="text-xs text-muted leading-relaxed">True Positive: escalate with containment steps. False Positive: tune rule allowlists.</p>
+        </div>
+        <div class="rounded-2xl bg-ink text-ivory p-5 space-y-2">
+          <div class="font-mono text-xs text-signal font-bold">STEP 05</div>
+          <h3 class="font-bold text-base">Document &amp; Tune</h3>
+          <p class="text-xs text-ivory/65 leading-relaxed">Write a concise timeline, map MITRE ATT&amp;CK ID, and update SPL/Sigma rules.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         05. DOSSIER & CONTACT
+         ========================================================= -->
+    <section id="about" class="max-w-[1380px] mx-auto px-5 sm:px-10 pb-24 space-y-10">
+      <div class="border-b border-ink pb-4">
+        <span class="font-mono text-xs uppercase tracking-widest text-signal">05 / Candidate Dossier</span>
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mt-1">Skills, Education &amp; Contact</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="border-t border-ink/15 divide-y divide-ink/15 text-sm">
+            <div class="py-4 flex items-center justify-between gap-4">
+              <div>
+                <div class="font-bold text-base">B.Tech CSE (Cybersecurity) — Dhanalakshmi Srinivasan University</div>
+                <div class="text-xs text-muted mt-0.5">Aggregate: 70%</div>
+              </div>
+              <span class="font-mono text-xs text-signal shrink-0">2022–2026</span>
+            </div>
+            <div class="py-4 flex items-center justify-between gap-4">
+              <div>
+                <div class="font-semibold">Intermediate (Class XII) — Sri Chaitanya Junior College</div>
+                <div class="text-xs text-muted mt-0.5">Aggregate: 90%</div>
+              </div>
+              <span class="font-mono text-xs text-muted shrink-0">2020–2022</span>
+            </div>
+            <div class="py-4 flex items-center justify-between gap-4">
+              <div>
+                <div class="font-semibold">SSC (Class X) — Bhashyam School</div>
+                <div class="text-xs text-muted mt-0.5">Aggregate: 90%</div>
+              </div>
+              <span class="font-mono text-xs text-muted shrink-0">2019–2020</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl bg-ink text-ivory p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-2">
+            <div class="font-mono text-xs uppercase tracking-wider text-signal">Ready to Join</div>
+            <h3 class="text-2xl font-bold leading-snug">Let’s secure your next incident timeline.</h3>
+            <p class="text-xs text-ivory/65">Cisco: Introduction to Cybersecurity &bull; Immediate joining &bull; 24&times;7 rotational shifts.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="mailto:saishyampasupulate@gmail.com?subject=Cybersecurity%20Role%20%7C%20P.%20Venkata%20Sai%20Shyam" class="px-5 py-3 rounded-full bg-signal hover:bg-ivory hover:text-ink text-ivory font-bold text-xs uppercase tracking-wider transition">
+              Email Me &rarr;
+            </a>
+            <button onclick="openResumeModal()" class="px-5 py-3 rounded-full border border-ivory/25 hover:border-ivory text-ivory font-mono text-xs uppercase tracking-wider transition">
+              ATS Resume
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-ink/15 py-8 bg-ivory">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-muted">
+      <div>&copy; 2026 P. Venkata Sai Shyam &bull; Hyderabad, India</div>
+      <div class="flex items-center gap-6">
+        <a href="https://github.com/shyam22664" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">GitHub</a>
+        <a href="https://www.linkedin.com/in/sai-shyam-a89a9b255" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">LinkedIn</a>
+        <button onclick="copyText('saishyampasupulate@gmail.com', 'Email')" class="hover:text-signal transition">saishyampasupulate@gmail.com</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ATS Resume Modal -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 backdrop-blur-sm p-4">
+    <div class="rounded-2xl bg-ivory text-ink border border-ink/20 max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b border-ink/15 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold">Recruiter Brief &amp; ATS Resume</h3>
+          <p class="text-xs text-muted">P. Venkata Sai Shyam &bull; 2026 B.Tech CSE (Cybersecurity)</p>
+        </div>
+        <button onclick="closeResumeModal()" class="p-2 rounded-full hover:bg-ink/10 font-mono text-xs">ESC</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-sm leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-cream font-mono text-xs flex flex-wrap justify-between gap-2">
+          <span>Hyderabad, IN</span>
+          <span>+91 96182 31959</span>
+          <span>saishyampasupulate@gmail.com</span>
+        </div>
+        <p class="text-ink/85">
+          <strong>Summary:</strong> 2026 B.Tech CSE (Cybersecurity) graduate with hands-on lab and project experience in SIEM monitoring (Splunk Enterprise/SPL), Sysmon, Windows Security event logs, Sigma detection rules, MITRE ATT&amp;CK, phishing forensics (SPF/DKIM/DMARC), static malware analysis, Wireshark, Nmap, Linux, Active Directory, and Python.
+        </p>
+        <ul class="list-disc pl-5 space-y-1 text-xs text-ink/80">
+          <li><strong>PhishTrace:</strong> Automated Python phishing triage &amp; static analysis workflow (.eml headers, SPF/DKIM/DMARC, PDF/SVG/PE/ZIP, Splunk SPL export).</li>
+          <li><strong>Attack-to-Detection Lab:</strong> Windows/Linux telemetry ingestion into Splunk; authored SPL &amp; Sigma detection rules and reconstructed ProcessGuid timelines.</li>
+        </ul>
+      </div>
+      <div class="px-6 py-4 border-t border-ink/15 bg-cream flex items-center justify-between">
+        <span class="font-mono text-xs text-muted">ATS-safe plain text</span>
+        <button onclick="copyFullResumeText()" class="px-5 py-2.5 rounded-full bg-signal hover:bg-ink text-ivory font-bold text-xs uppercase tracking-wider transition">
+          Copy Plain-Text Resume
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const el = document.getElementById('live-ist-clock');
+      if (!el) return;
+      el.textContent = 'HYD ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false }) + ' IST';
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    const emlSamples = {
+      spoof: {
+        filename: '01_CEO_Spoof.eml',
+        raw: `From: "CEO Office" <ceo-urgent@corp-support-update.com>\nReply-To: wire-transfer-desk@proton.me\nReturn-Path: <bounce@185.220.101.44>\nAuthentication-Results: spf=fail (sender IP 185.220.101.44); dkim=none; dmarc=fail\nSubject: URGENT: Q4 Vendor Remittance Approval\nAttachment: Remittance_Slip_2026.svg (SHA256: 9f86d081884c7d659a2feaa0c55ad015)`,
+        verdict: 'HIGH SEVERITY — MALICIOUS SPOOFING & PAYLOAD',
+        badgeClass: 'bg-signal text-ivory',
+        findings: [
+          'SPF: FAIL | DKIM: NONE | DMARC: FAIL (Alignment broken)',
+          'Header Spoof: Display name mimics CEO; Reply-To routes to external webmail',
+          'Static Artifact Alert: .SVG attachment flagged for embedded JS redirector',
+          'MITRE ATT&CK: T1566.001 & T1656'
+        ],
+        spl: `index=email_gateway OR index=sysmon ("185.220.101.44" OR "corp-support-update.com" OR "9f86d081884c7d659a2feaa0c55ad015")`
+      },
+      credential: {
+        filename: '02_M365_Lure.eml',
+        raw: `From: Microsoft 365 Security <alert@m365-password-expiry.net>\nReply-To: alert@m365-password-expiry.net\nReturn-Path: <mailer@m365-password-expiry.net>\nAuthentication-Results: spf=pass; dkim=pass; dmarc=none\nSubject: Action Required: Your Password Expires in 2 Hours\nEmbedded URL: hxxps://login-micros0ft-auth[.]net/sso/validate`,
+        verdict: 'MEDIUM-HIGH — CREDENTIAL HARVESTING LURE',
+        badgeClass: 'bg-signal/85 text-ivory',
+        findings: [
+          'SPF/DKIM pass on lookalike domain, but DMARC policy is absent (dmarc=none)',
+          'Typosquatted Domain Extracted: login-micros0ft-auth[.]net',
+          'Urgency Lure Pattern: "Expires in 2 Hours" credential harvest trigger',
+          'MITRE ATT&CK: T1566.002 (Spearphishing Link)'
+        ],
+        spl: `index=proxy OR index=dns query="*m365-password-expiry.net*" OR query="*login-micros0ft-auth*"`
+      },
+      benign: {
+        filename: '03_GitHub_Alert.eml',
+        raw: `From: GitHub Security <noreply@github.com>\nReply-To: noreply@github.com\nReturn-Path: <noreply@github.com>\nAuthentication-Results: spf=pass (github.com); dkim=pass header.d=github.com; dmarc=pass (p=reject)\nSubject: [GitHub] A new SSH key was added to your account\nAttachment: None`,
+        verdict: 'VERIFIED BENIGN — FALSE POSITIVE CLOSED',
+        badgeClass: 'bg-emerald-600 text-white',
+        findings: [
+          'SPF: PASS | DKIM: PASS | DMARC: PASS (Strict p=reject policy enforced)',
+          'Sender, Return-Path, and Reply-To headers fully aligned',
+          'Zero malicious attachments or obfuscated redirect URLs detected',
+          'Analyst Action: Close alert as Verified Legitimate Notification'
+        ],
+        spl: `index=email_gateway sender="noreply@github.com" dmarc="pass" | stats count by recipient`
+      }
+    };
+
+    let currentSampleKey = 'spoof';
+    let lastGeneratedSpl = '';
+    let isScanning = false;
+
+    function selectSample(key) {
+      if (isScanning) return;
+      currentSampleKey = key;
+      const sample = emlSamples[key];
+      document.getElementById('active-eml-filename').textContent = sample.filename;
+      document.getElementById('eml-input-area').value = sample.raw;
+      document.querySelectorAll('.sample-pill').forEach(btn => {
+        btn.className = 'sample-pill px-4 py-2 rounded-full border border-ivory/25 text-ivory/80 hover:border-ivory font-mono text-xs transition';
+      });
+      document.getElementById('sample-btn-' + key).className = 'sample-pill px-4 py-2 rounded-full bg-signal text-ivory font-mono text-xs transition';
+      document.getElementById('output-results').classList.add('hidden');
+      document.getElementById('output-scanning').classList.add('hidden');
+      document.getElementById('copy-spl-btn').classList.add('hidden');
+      document.getElementById('output-standby').classList.remove('hidden');
+    }
+
+    function runPhishTraceAnimated() {
+      if (isScanning) return;
+      isScanning = true;
+      const inputContainer = document.getElementById('eml-input-container');
+      const laser = document.createElement('div');
+      laser.className = 'forensic-laser';
+      inputContainer.appendChild(laser);
+      setTimeout(() => laser.remove(), 1400);
+
+      document.getElementById('output-standby').classList.add('hidden');
+      document.getElementById('output-results').classList.add('hidden');
+      document.getElementById('copy-spl-btn').classList.add('hidden');
+      document.getElementById('output-scanning').classList.remove('hidden');
+      document.getElementById('launch-btn-label').textContent = 'Scanning...';
+
+      const progressFill = document.getElementById('scan-progress-fill');
+      const scanPercent = document.getElementById('scan-percent');
+      for (let i = 1; i <= 4; i++) {
+        const s = document.getElementById('step-' + i);
+        s.className = 'flex items-center gap-2.5 text-ivory/50';
+        s.querySelector('.step-dot').className = 'step-dot w-1.5 h-1.5 rounded-full bg-ivory/30';
+      }
+      progressFill.style.width = '10%';
+      scanPercent.textContent = '10%';
+
+      [
+        { step: 1, pct: '28%', delay: 220 },
+        { step: 2, pct: '56%', delay: 520 },
+        { step: 3, pct: '84%', delay: 820 },
+        { step: 4, pct: '100%', delay: 1120 }
+      ].forEach(({ step, pct, delay }) => {
+        setTimeout(() => {
+          const el = document.getElementById('step-' + step);
+          el.className = 'flex items-center gap-2.5 text-ivory';
+          el.querySelector('.step-dot').className = 'step-dot w-1.5 h-1.5 rounded-full bg-signal';
+          progressFill.style.width = pct;
+          scanPercent.textContent = pct;
+        }, delay);
+      });
+
+      setTimeout(() => {
+        const data = emlSamples[currentSampleKey];
+        lastGeneratedSpl = data.spl;
+        document.getElementById('output-scanning').classList.add('hidden');
+        document.getElementById('output-results').classList.remove('hidden');
+        document.getElementById('copy-spl-btn').classList.remove('hidden');
+        document.getElementById('launch-btn-label').textContent = 'Re-Run PhishTrace Analysis';
+        isScanning = false;
+
+        document.getElementById('output-results').innerHTML = `
+          <div class="space-y-4 animate-fade-up">
+            <div class="inline-block px-3 py-1.5 rounded-full ${data.badgeClass} font-bold text-[11px] uppercase tracking-wider">${data.verdict}</div>
+            <ul class="space-y-2.5 text-ivory/90">
+              ${data.findings.map(f => `<li class="flex items-start gap-2"><span class="text-signal">&rarr;</span><span>${f}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-black/60 border border-ivory/15 space-y-1.5 animate-fade-up">
+            <div class="text-[10px] uppercase tracking-wider text-ivory/50">Generated Splunk SPL Hunt Query</div>
+            <div class="text-signal break-all leading-relaxed">${data.spl}</div>
+          </div>`;
+        showToast('PhishTrace analysis complete');
+      }, 1450);
+    }
+
+    function copySplunkOutput() { if (lastGeneratedSpl) copyText(lastGeneratedSpl, 'Splunk SPL'); }
+
+    const rulesData = {
+      powershell: {
+        title: 'Encoded PowerShell Execution (T1059.001)',
+        tuning: 'Tuning: Whitelisted signed SCCM/Intune parent images to eliminate admin false positives.',
+        spl: `index=sysmon EventCode=1 Image="*\\\\powershell.exe" CommandLine IN ("*-enc*", "*-EncodedCommand*", "*-e *")\n| stats count min(_time) as firstSeen max(_time) as lastSeen by host, User, ParentImage, CommandLine`,
+        sigma: `title: Suspicious Encoded PowerShell Command Line\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    Image|endswith: '\\powershell.exe'\n    CommandLine|contains: ['-enc', '-EncodedCommand']\n  condition: selection`
+      },
+      bruteforce: {
+        title: 'Active Directory Brute-Force Spike (T1110)',
+        tuning: 'Tuning: Excluded internal vulnerability scanner subnets and correlated with EventCode 4624.',
+        spl: `index=windows EventCode=4625\n| bucket _time span=5m\n| stats count as failed_attempts dc(Account_Name) as targeted_users by _time, src_ip\n| where failed_attempts >= 10`,
+        sigma: `title: High Volume Failed Logon Attempts (Brute Force)\nlogsource:\n  product: windows\n  service: security\ndetection:\n  selection:\n    EventID: 4625\n  timeframe: 5m\n  condition: selection | count() by IpAddress > 10`
+      },
+      persistence: {
+        title: 'Registry Run Key Persistence (T1547.001)',
+        tuning: 'Tuning: Baselined legitimate software updaters to flag binaries executing from AppData or Temp.',
+        spl: `index=sysmon EventCode=13 TargetObject="*\\\\CurrentVersion\\\\Run*"\n| table _time, host, User, Image, TargetObject, Details`,
+        sigma: `title: Registry Run Key Persistence Modification\nlogsource:\n  category: registry_set\n  product: windows\ndetection:\n  selection:\n    TargetObject|contains: '\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'\n    Details|contains: ['\\AppData\\', '\\Temp\\', 'powershell']\n  condition: selection`
+      }
+    };
+
+    let activeRuleKey = 'powershell';
+    function selectRule(key) {
+      activeRuleKey = key;
+      const item = rulesData[key];
+      document.querySelectorAll('.rule-tab').forEach(tab => {
+        if (tab.dataset.rule === key) {
+          tab.className = 'rule-tab text-left p-6 rounded-2xl bg-ink text-ivory transition';
+          tab.querySelector('div:nth-child(1)').className = 'font-mono text-[11px] text-signal';
+          tab.querySelector('div:nth-child(3)').className = 'text-xs text-ivory/60 mt-1';
+        } else {
+          tab.className = 'rule-tab text-left p-6 rounded-2xl bg-cream hover:bg-ink/5 text-ink border border-ink/15 transition';
+          tab.querySelector('div:nth-child(1)').className = 'font-mono text-[11px] text-muted';
+          tab.querySelector('div:nth-child(3)').className = 'text-xs text-muted mt-1';
+        }
+      });
+      document.getElementById('rule-title').textContent = item.title;
+      document.getElementById('rule-tuning').textContent = item.tuning;
+      document.getElementById('rule-spl').textContent = item.spl;
+      document.getElementById('rule-sigma').textContent = item.sigma;
+    }
+
+    function copyActiveRule() {
+      const item = rulesData[activeRuleKey];
+      copyText(item.spl + '\n\n---\n\n' + item.sigma, 'SPL & Sigma rule');
+    }
+
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = 'pointer-events-auto px-4 py-2.5 rounded-full bg-ink text-ivory border border-signal font-mono text-xs shadow-xl';
+      t.textContent = msg;
+      c.appendChild(t);
+      setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label + ' copied')).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(label + ' copied'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    const modal = document.getElementById('resume-modal');
+    function openResumeModal() { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+    function closeResumeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeResumeModal(); });
+
+    function copyFullResumeText() {
+      copyText(`P. VENKATA SAI SHYAM\nCybersecurity Analyst | SOC Monitoring, Detection Engineering & Incident Triage\nHyderabad, India | +91 96182 31959 | saishyampasupulate@gmail.com | github.com/shyam22664 | linkedin.com/in/sai-shyam-a89a9b255\n\nPROJECTS:\n1. PhishTrace: Python Phishing Triage & Static Analysis Tool\n2. Attack-to-Detection Lab: Splunk, SPL, Sysmon, Sigma, MITRE ATT&CK\n\nEDUCATION:\nB.Tech CSE (Cybersecurity), Dhanalakshmi Srinivasan University (2022-2026) | 70%`, 'ATS Resume');
+    }
+
+    selectSample('spoof');
+    selectRule('powershell');
+  </script>
+</body>
+</html>
+```
